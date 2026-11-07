@@ -16,6 +16,14 @@ import {
   checkForeignEquityBoundary,
   type TriFactorPayload,
 } from "../lib/capital-intelligence/engine.ts"
+import {
+  DEFAULT_MANDATE,
+  OPPORTUNITIES,
+  mandateVector,
+  nextVerificationState,
+  rankMatches,
+  scoreMatch,
+} from "../lib/capital-intelligence/workspace.ts"
 
 const resolveTo =
   (profile: IANProfile): IANResolver =>
@@ -163,4 +171,27 @@ test("scoring is stable for a fixed mock deal and missing documents lower it", (
   assert.equal(base.total, calculateTriFactorScore(basePayload(0.399)).total)
   const penalized = applyMissingDocumentPenalties(base, ["capTable"])
   assert.equal(base.pillarC - penalized.pillarC, Math.min(75, base.pillarC))
+})
+
+test("workspace matching blocks PH deals above the 40% foreign equity ceiling", () => {
+  const mandate = { ...DEFAULT_MANDATE, regions: ["US", "CA", "PH"] as ("US" | "CA" | "PH")[] }
+  const pass = scoreMatch(mandate, OPPORTUNITIES.find((o) => o.id === "o4")!)
+  const block = scoreMatch(mandate, OPPORTUNITIES.find((o) => o.id === "o5")!)
+  assert.equal(pass.boundary.pass, true)
+  assert.ok(pass.score > 0)
+  assert.equal(block.boundary.pass, false)
+  assert.equal(block.score, 0)
+})
+
+test("workspace matching scores zero outside the geographic mandate and ranks descending", () => {
+  const ranked = rankMatches(DEFAULT_MANDATE)
+  for (const r of ranked.filter((m) => m.opportunity.region === "PH")) assert.equal(r.score, 0)
+  for (let i = 1; i < ranked.length; i++) assert.ok(ranked[i - 1].score >= ranked[i].score)
+})
+
+test("mandate vector and verification flow are deterministic", () => {
+  assert.deepEqual(mandateVector(DEFAULT_MANDATE), [0.05, 0.25, 0.4, 1, 1, 0])
+  assert.equal(nextVerificationState("Not started"), "In review")
+  assert.equal(nextVerificationState("In review"), "Cleared")
+  assert.equal(nextVerificationState("Cleared"), "Cleared")
 })

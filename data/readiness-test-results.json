@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-11-07T23:24:38.969Z",
+  "ranAt": "2026-11-07T23:29:48.209Z",
   "tests": [
     {
       "name": "resolver unavailable denies access",
@@ -54,7 +54,7 @@
     {
       "name": "exceeding the foreign equity ceiling removes the statutory score",
       "status": "passed",
-      "durationMs": 0
+      "durationMs": 1
     },
     {
       "name": "fraud or sanction flags drop sponsor integrity to zero",
@@ -63,6 +63,21 @@
     },
     {
       "name": "scoring is stable for a fixed mock deal and missing documents lower it",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "workspace matching blocks PH deals above the 40% foreign equity ceiling",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "workspace matching scores zero outside the geographic mandate and ranks descending",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "mandate vector and verification flow are deterministic",
       "status": "passed",
       "durationMs": 0
     }

@@ -59,6 +59,12 @@ const groups = [
         icon: Layers,
       },
       {
+        href: "/capital-intelligence/workspace",
+        label: "Member Workspace",
+        description: "Interactive mandate matrix, secure intake, match workspace and verification status.",
+        icon: Compass,
+      },
+      {
         href: "/capital-intelligence/security-qa",
         label: "Security & QA Protocols",
         description: "IP provenance, QA framework and technical security controls.",
