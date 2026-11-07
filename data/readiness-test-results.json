@@ -1,10 +1,10 @@
 {
-  "ranAt": "2026-10-19T01:49:56.320Z",
+  "ranAt": "2026-11-07T23:24:38.969Z",
   "tests": [
     {
       "name": "resolver unavailable denies access",
       "status": "passed",
-      "durationMs": 2
+      "durationMs": 3
     },
     {
       "name": "draft, suspended and no-consent profiles are denied",
@@ -43,6 +43,26 @@
     },
     {
       "name": "existing founder records are flagged as test records",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Philippine 40% foreign equity boundary: 39.9% and 40.0% pass, 40.1% blocks",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "exceeding the foreign equity ceiling removes the statutory score",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "fraud or sanction flags drop sponsor integrity to zero",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "scoring is stable for a fixed mock deal and missing documents lower it",
       "status": "passed",
       "durationMs": 0
     }

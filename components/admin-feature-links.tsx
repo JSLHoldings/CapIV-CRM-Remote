@@ -9,6 +9,7 @@ import {
   ListChecks,
   Route,
   Scale,
+  ShieldCheck,
   Users,
 } from "lucide-react"
 
@@ -50,6 +51,18 @@ const groups = [
         label: "Decisions Log",
         description: "Product and compliance decisions on record.",
         icon: Scale,
+      },
+      {
+        href: "/capital-intelligence/blueprint",
+        label: "Blueprint",
+        description: "Regulation, architecture, Tri-Factor scoring sandbox and dashboard workflow.",
+        icon: Layers,
+      },
+      {
+        href: "/capital-intelligence/security-qa",
+        label: "Security & QA Protocols",
+        description: "IP provenance, QA framework and technical security controls.",
+        icon: ShieldCheck,
       },
     ],
   },

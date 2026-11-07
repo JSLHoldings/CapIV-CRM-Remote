@@ -10,6 +10,12 @@ import {
 } from "../lib/ian-access.ts"
 import { ACTIONS, authorize, canAccessCase } from "../lib/workspace-authz.ts"
 import { normalizeCaseRecord, toClientView } from "../lib/case-record.ts"
+import {
+  applyMissingDocumentPenalties,
+  calculateTriFactorScore,
+  checkForeignEquityBoundary,
+  type TriFactorPayload,
+} from "../lib/capital-intelligence/engine.ts"
 
 const resolveTo =
   (profile: IANProfile): IANResolver =>
@@ -120,4 +126,41 @@ test("existing founder records are flagged as test records", () => {
   })
   assert.equal(founder.isTestRecord, true)
   assert.equal(founder.coreProfileId, undefined)
+})
+
+const basePayload = (foreignRatio: number, jurisdiction = "PH"): TriFactorPayload => ({
+  financials: { proformaStressFactor: 0.8, dscr: 1.5, valuationVariance: 0.1, collateralRatio: 0.9 },
+  sponsor: { criminalFraudConviction: false, pepSanctionFlags: false, verifiedTvpi: 1 },
+  governance: { vetoRights: true, foreignRatio, auditedByTier1: true, cadence: "quarterly" },
+  jurisdiction,
+})
+
+test("Philippine 40% foreign equity boundary: 39.9% and 40.0% pass, 40.1% blocks", () => {
+  assert.equal(checkForeignEquityBoundary("PH", 0.399).pass, true)
+  assert.equal(checkForeignEquityBoundary("PH", 0.4).pass, true)
+  assert.equal(checkForeignEquityBoundary("PH", 0.401).pass, false)
+  assert.equal(checkForeignEquityBoundary("US", 0.6).pass, true)
+})
+
+test("exceeding the foreign equity ceiling removes the statutory score", () => {
+  const pass = calculateTriFactorScore(basePayload(0.399))
+  const block = calculateTriFactorScore(basePayload(0.401))
+  assert.equal(pass.pillarC - block.pillarC, 90)
+  assert.equal(block.boundary.pass, false)
+})
+
+test("fraud or sanction flags drop sponsor integrity to zero", () => {
+  const flagged = basePayload(0.3)
+  flagged.sponsor.pepSanctionFlags = true
+  assert.equal(calculateTriFactorScore(flagged).pillarB, 0)
+  const convicted = basePayload(0.3)
+  convicted.sponsor.criminalFraudConviction = true
+  assert.equal(calculateTriFactorScore(convicted).pillarB, 0)
+})
+
+test("scoring is stable for a fixed mock deal and missing documents lower it", () => {
+  const base = calculateTriFactorScore(basePayload(0.399))
+  assert.equal(base.total, calculateTriFactorScore(basePayload(0.399)).total)
+  const penalized = applyMissingDocumentPenalties(base, ["capTable"])
+  assert.equal(base.pillarC - penalized.pillarC, Math.min(75, base.pillarC))
 })
