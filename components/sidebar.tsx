@@ -65,6 +65,7 @@ export function Sidebar({ className, onNavigate }: SidebarProps) {
   { id: "ci-workspace", label: "Member Workspace", href: "/capital-intelligence/workspace", isAdmin: true },
   { id: "ci-command-center", label: "Command Center", href: "/capital-intelligence/command-center", isAdmin: true },
   { id: "ci-security-qa", label: "Security & QA", href: "/capital-intelligence/security-qa", isAdmin: true },
+  { id: "ci-signalgate", label: "SignalGate", href: "/capital-intelligence/signalgate", isAdmin: true },
         { id: "ian-checklist", label: "Owner Checklist", href: "/admin/ian/checklist", isAdmin: true },
         { id: "readiness", label: "Readiness", href: "/readiness", isAdmin: true },
       ]

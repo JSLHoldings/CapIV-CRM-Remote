@@ -71,6 +71,12 @@ const groups = [
         icon: Gauge,
       },
       {
+        href: "/capital-intelligence/signalgate",
+        label: "SignalGate",
+        description: "Evidence Dossier, hash-locked handoff and PASS / FOLLOW-UP / GO decision.",
+        icon: Gauge,
+      },
+      {
         href: "/capital-intelligence/security-qa",
         label: "Security & QA Protocols",
         description: "IP provenance, QA framework and technical security controls.",

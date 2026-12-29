@@ -1,10 +1,25 @@
 {
-  "ranAt": "2026-12-29T23:36:18.313Z",
+  "ranAt": "2026-12-29T23:48:06.052Z",
   "tests": [
+    {
+      "name": "SignalGate: Layer 1 rejects score/decision fields and claims without spans",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "name": "SignalGate: handoff fails closed on unapproved, tampered, or superseded dossiers",
+      "status": "passed",
+      "durationMs": 13
+    },
+    {
+      "name": "SignalGate: hard stop forces PASS; GO requires thresholds and senior approval",
+      "status": "passed",
+      "durationMs": 1
+    },
     {
       "name": "resolver unavailable denies access",
       "status": "passed",
-      "durationMs": 2
+      "durationMs": 0
     },
     {
       "name": "draft, suspended and no-consent profiles are denied",
@@ -99,7 +114,7 @@
     {
       "name": "mandate vector and verification flow are deterministic",
       "status": "passed",
-      "durationMs": 0
+      "durationMs": 1
     }
   ]
 }

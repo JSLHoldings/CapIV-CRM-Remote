@@ -34,6 +34,53 @@ import {
   rankMatches,
   scoreMatch,
 } from "../lib/capital-intelligence/workspace.ts"
+import {
+  checkHandoffInvariant,
+  decide,
+  findForbiddenLayer1Fields,
+  publishDossier,
+  reviseDossier,
+  scoreDimensions,
+  seedDossier,
+} from "../lib/capital-intelligence/signalgate.ts"
+
+test("SignalGate: Layer 1 rejects score/decision fields and claims without spans", async () => {
+  assert.deepEqual(findForbiddenLayer1Fields({ claims: [{ readiness_score: 90 }] }), ["claims.0.readiness_score"])
+  const bad = seedDossier()
+  bad.claims[0] = { ...bad.claims[0], span: null }
+  const result = await publishDossier(bad)
+  assert.equal(result.ok, false)
+})
+
+test("SignalGate: handoff fails closed on unapproved, tampered, or superseded dossiers", async () => {
+  const draft = await publishDossier(seedDossier())
+  assert.ok(draft.ok)
+  assert.equal((await checkHandoffInvariant(draft.published, draft.published.hash, 1)).ok, false)
+
+  const approved = await publishDossier({ ...seedDossier(), approved: true, approvedBy: "reviewer" })
+  assert.ok(approved.ok)
+  const { published } = approved
+  assert.equal((await checkHandoffInvariant(published, published.hash, 1)).ok, true)
+
+  const tampered = { ...published, dossier: { ...published.dossier, stage: "Active Offering" as const, gaps: [] } }
+  assert.equal((await checkHandoffInvariant(tampered, published.hash, 1)).ok, false)
+  assert.equal((await checkHandoffInvariant(published, published.hash, 2)).ok, false)
+  assert.equal(reviseDossier(published.dossier, {}).approved, false)
+})
+
+test("SignalGate: hard stop forces PASS; GO requires thresholds and senior approval", () => {
+  const dossier = seedDossier()
+  const strong = { Completeness: 90, "Evidence Integrity": 80, "Counterparty Clarity": 90, "Economics Readiness": 80, "Risk Transparency": 80, "CapIV Alignment": 85, Freshness: 90 }
+  const reviewed = dossier.claims.map((c) => ({ ...c, reviewed: true }))
+  const base = { dimensions: strong, stage: dossier.stage, claims: reviewed }
+
+  assert.equal(decide({ ...base, hardStops: ["Prohibited fit"], seniorApproval: true }).decision, "PASS")
+  const pending = decide({ ...base, hardStops: [], seniorApproval: false })
+  assert.equal(pending.recommendation, "GO")
+  assert.equal(pending.decision, "FOLLOW-UP")
+  assert.equal(decide({ ...base, hardStops: [], seniorApproval: true }).decision, "GO")
+  assert.equal(decide({ ...base, dimensions: scoreDimensions(dossier), hardStops: [], seniorApproval: true }).decision, "FOLLOW-UP")
+})
 
 const resolveTo =
   (profile: IANProfile): IANResolver =>
