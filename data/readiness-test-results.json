@@ -1,10 +1,10 @@
 {
-  "ranAt": "2026-11-07T23:29:48.209Z",
+  "ranAt": "2026-12-29T23:36:18.313Z",
   "tests": [
     {
       "name": "resolver unavailable denies access",
       "status": "passed",
-      "durationMs": 3
+      "durationMs": 2
     },
     {
       "name": "draft, suspended and no-consent profiles are denied",
@@ -54,7 +54,7 @@
     {
       "name": "exceeding the foreign equity ceiling removes the statutory score",
       "status": "passed",
-      "durationMs": 1
+      "durationMs": 0
     },
     {
       "name": "fraud or sanction flags drop sponsor integrity to zero",
@@ -73,6 +73,26 @@
     },
     {
       "name": "workspace matching scores zero outside the geographic mandate and ranks descending",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "match score multiplies similarity by the square of the governance weight",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "command center: release needs intake, audit and no holds; steps cannot be skipped",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "command center: PH 40.1% freezes and cannot be released; a freeze revokes a released match",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "command center: fraud or PEP flag drops sponsor score and blocks release",
       "status": "passed",
       "durationMs": 0
     },

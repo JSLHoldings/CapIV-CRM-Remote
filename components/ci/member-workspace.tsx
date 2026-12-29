@@ -429,7 +429,8 @@ function MatchWorkspace({ mandate, unlocked, goToIntake }: { mandate: Mandate; u
                     <div className="h-2 rounded-full bg-blue-400" style={{ width: `${pct}%` }} />
                   </div>
                   <p className="text-xs text-slate-400">
-                    Similarity {Math.round(r.similarity * 100)}% × governance weight {r.governanceWeight.toFixed(2)}
+                    Similarity {Math.round(r.similarity * 100)}% × governance weight {r.governanceWeight.toFixed(2)}² ={" "}
+                    {r.governanceFactor.toFixed(2)}
                   </p>
                   {blocked && (
                     <p className="flex items-start gap-2 text-xs text-red-200">

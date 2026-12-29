@@ -65,6 +65,12 @@ const groups = [
         icon: Compass,
       },
       {
+        href: "/capital-intelligence/command-center",
+        label: "Command Center",
+        description: "Gatekeeper queues, IQ overlays, EQ alignment and statutory overrides.",
+        icon: Gauge,
+      },
+      {
         href: "/capital-intelligence/security-qa",
         label: "Security & QA Protocols",
         description: "IP provenance, QA framework and technical security controls.",

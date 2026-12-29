@@ -7,6 +7,7 @@ import {
   IP_LEGALITY,
   PROTOCOL_STATUSES,
   QA_ITEMS,
+  QA_SYNC_ITEMS,
   SECURITY_CONTROLS,
   type ProtocolStatus,
 } from "@/lib/capital-intelligence/blueprint-data"
@@ -42,6 +43,7 @@ function StatusSelect({
 export default function SecurityQaPage() {
   const [statuses, setStatuses] = useState<Record<string, ProtocolStatus>>(() => ({
     ...Object.fromEntries(QA_ITEMS.map((i) => [i.id, i.status])),
+    ...Object.fromEntries(QA_SYNC_ITEMS.map((i) => [i.id, i.status])),
     ...Object.fromEntries(SECURITY_CONTROLS.map((i) => [i.id, i.status])),
   }))
   const set = (id: string) => (v: ProtocolStatus) => setStatuses((s) => ({ ...s, [id]: v }))
@@ -72,6 +74,24 @@ export default function SecurityQaPage() {
         <h2 id="qa-heading" className="text-lg font-semibold text-white">Continuous quality assurance</h2>
         <div className="space-y-3">
           {QA_ITEMS.map((item) => (
+            <Panel key={item.id}>
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 max-w-2xl">
+                  <h3 className="text-base font-semibold text-white">{item.title}</h3>
+                  <p className="mt-1 text-sm text-slate-300">{item.detail}</p>
+                  {item.note && <p className="mt-2 text-xs text-blue-300/80">{item.note}</p>}
+                </div>
+                <StatusSelect value={statuses[item.id]} onChange={set(item.id)} label={`Update status for ${item.title}`} />
+              </div>
+            </Panel>
+          ))}
+        </div>
+      </section>
+
+      <section className="space-y-3" aria-labelledby="sync-heading">
+        <h2 id="sync-heading" className="text-lg font-semibold text-white">QA and synchronization checklist</h2>
+        <div className="space-y-3">
+          {QA_SYNC_ITEMS.map((item) => (
             <Panel key={item.id}>
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div className="min-w-0 max-w-2xl">

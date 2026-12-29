@@ -17,6 +17,16 @@ import {
   type TriFactorPayload,
 } from "../lib/capital-intelligence/engine.ts"
 import {
+  createSeedCases,
+  evaluateCase,
+  queueCounts,
+  releaseMatch,
+  setForeignRatio,
+  setManualHold,
+  validateAudit,
+  verifyIntake,
+} from "../lib/capital-intelligence/command-center.ts"
+import {
   DEFAULT_MANDATE,
   OPPORTUNITIES,
   mandateVector,
@@ -187,6 +197,50 @@ test("workspace matching scores zero outside the geographic mandate and ranks de
   const ranked = rankMatches(DEFAULT_MANDATE)
   for (const r of ranked.filter((m) => m.opportunity.region === "PH")) assert.equal(r.score, 0)
   for (let i = 1; i < ranked.length; i++) assert.ok(ranked[i - 1].score >= ranked[i].score)
+})
+
+test("match score multiplies similarity by the square of the governance weight", () => {
+  const mandate = DEFAULT_MANDATE
+  const m = scoreMatch(mandate, OPPORTUNITIES.find((o) => o.id === "o1")!)
+  assert.ok(Math.abs(m.governanceFactor - m.governanceWeight ** 2) < 1e-9)
+  assert.ok(Math.abs(m.score - m.similarity * m.governanceWeight ** 2) < 1e-9)
+})
+
+test("command center: release needs intake, audit and no holds; steps cannot be skipped", () => {
+  const [falcon] = createSeedCases()
+  assert.equal(evaluateCase(falcon).canRelease, false)
+  assert.equal(validateAudit(falcon).auditValidated, false)
+  assert.equal(releaseMatch(falcon).matchReleased, false)
+
+  const ready = validateAudit(verifyIntake(falcon))
+  assert.equal(evaluateCase(ready).canRelease, true)
+  assert.equal(releaseMatch(setManualHold(ready, true)).matchReleased, false)
+  assert.equal(releaseMatch(ready).matchReleased, true)
+  assert.equal(setManualHold(releaseMatch(ready), true).matchReleased, false)
+})
+
+test("command center: PH 40.1% freezes and cannot be released; a freeze revokes a released match", () => {
+  const cases = createSeedCases()
+  const pearl03 = validateAudit(verifyIntake(cases[1]))
+  const pearl09 = validateAudit(verifyIntake(cases[2]))
+  assert.equal(evaluateCase(pearl09).frozen, true)
+  assert.equal(releaseMatch(pearl09).matchReleased, false)
+
+  const released = releaseMatch(pearl03)
+  assert.equal(released.matchReleased, true)
+  const frozen = setForeignRatio(released, 0.401)
+  assert.equal(evaluateCase(frozen).frozen, true)
+  assert.equal(frozen.matchReleased, false)
+  assert.equal(evaluateCase(setForeignRatio(frozen, 0.4)).frozen, false)
+})
+
+test("command center: fraud or PEP flag drops sponsor score and blocks release", () => {
+  const flagged = validateAudit(verifyIntake(createSeedCases()[3]))
+  const e = evaluateCase(flagged)
+  assert.equal(e.score.pillarB, 0)
+  assert.equal(e.canRelease, false)
+  assert.equal(releaseMatch(flagged).matchReleased, false)
+  assert.equal(queueCounts(createSeedCases()).warningFlags, 1)
 })
 
 test("mandate vector and verification flow are deterministic", () => {

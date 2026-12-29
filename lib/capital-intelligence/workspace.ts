@@ -44,6 +44,7 @@ export interface MatchResult {
   opportunity: Opportunity
   similarity: number
   governanceWeight: number
+  governanceFactor: number
   score: number
   boundary: BoundaryResult
   outOfMandate: boolean
@@ -71,10 +72,12 @@ export function mandateVector(m: Mandate): number[] {
 export function scoreMatch(m: Mandate, o: Opportunity): MatchResult {
   const similarity = 0.5 * ticketFit(m, o.ticket) + 0.5 * yieldFit(m, o.yieldPct)
   const governanceWeight = clamp01(o.governanceScore / 1000)
+  // Blueprint Prompt 2 and the QA checklist: squaring the governance weight penalizes non-compliant matches harder.
+  const governanceFactor = governanceWeight ** 2
   const boundary = checkForeignEquityBoundary(o.region, o.foreignRatio)
   const outOfMandate = !m.regions.includes(o.region)
-  const score = boundary.pass && !outOfMandate ? similarity * governanceWeight : 0
-  return { opportunity: o, similarity, governanceWeight, score, boundary, outOfMandate }
+  const score = boundary.pass && !outOfMandate ? similarity * governanceFactor : 0
+  return { opportunity: o, similarity, governanceWeight, governanceFactor, score, boundary, outOfMandate }
 }
 
 export function rankMatches(m: Mandate, pool: Opportunity[] = OPPORTUNITIES): MatchResult[] {

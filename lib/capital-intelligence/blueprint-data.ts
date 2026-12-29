@@ -97,6 +97,30 @@ export const QA_ITEMS = [
   },
 ]
 
+export const QA_SYNC_ITEMS = [
+  {
+    id: "qs1",
+    title: "Data separation",
+    detail: "Confirm every Supabase query explicitly specifies RLS policies linked to the client JWT context keys.",
+    status: "Not started" as ProtocolStatus,
+    note: "",
+  },
+  {
+    id: "qs2",
+    title: "Algorithmic consistency",
+    detail: "Verify the scoring scripts output uniform results when processing static synthetic datasets.",
+    status: "In progress" as ProtocolStatus,
+    note: "Fixed mock deal is asserted in tests/readiness.test.ts",
+  },
+  {
+    id: "qs3",
+    title: "Boundary penalization",
+    detail: "Verify the cosine match calculation squares the governance sub-score to minimize non-compliant matches.",
+    status: "Done" as ProtocolStatus,
+    note: "Applied in lib/capital-intelligence/workspace.ts and asserted in tests/readiness.test.ts",
+  },
+]
+
 export const SECURITY_CONTROLS = [
   {
     id: "sc1",
