@@ -1,0 +1,120 @@
+{
+  "ranAt": "2026-12-29T23:48:06.052Z",
+  "tests": [
+    {
+      "name": "SignalGate: Layer 1 rejects score/decision fields and claims without spans",
+      "status": "passed",
+      "durationMs": 2
+    },
+    {
+      "name": "SignalGate: handoff fails closed on unapproved, tampered, or superseded dossiers",
+      "status": "passed",
+      "durationMs": 13
+    },
+    {
+      "name": "SignalGate: hard stop forces PASS; GO requires thresholds and senior approval",
+      "status": "passed",
+      "durationMs": 1
+    },
+    {
+      "name": "resolver unavailable denies access",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "draft, suspended and no-consent profiles are denied",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "active, submitted, consented profile is allowed",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "pending admission and unpaid membership do not block eligibility",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "browser-supplied profile ID, email, consent and paid flags are ignored",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "client and prospect requests to consultant routes return 403",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "consultant cannot open an unassigned case",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "internal notes and evidence decisions do not appear in client-facing output",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "existing founder records are flagged as test records",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "Philippine 40% foreign equity boundary: 39.9% and 40.0% pass, 40.1% blocks",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "exceeding the foreign equity ceiling removes the statutory score",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "fraud or sanction flags drop sponsor integrity to zero",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "scoring is stable for a fixed mock deal and missing documents lower it",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "workspace matching blocks PH deals above the 40% foreign equity ceiling",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "workspace matching scores zero outside the geographic mandate and ranks descending",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "match score multiplies similarity by the square of the governance weight",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "command center: release needs intake, audit and no holds; steps cannot be skipped",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "command center: PH 40.1% freezes and cannot be released; a freeze revokes a released match",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "command center: fraud or PEP flag drops sponsor score and blocks release",
+      "status": "passed",
+      "durationMs": 0
+    },
+    {
+      "name": "mandate vector and verification flow are deterministic",
+      "status": "passed",
+      "durationMs": 1
+    }
+  ]
+}
